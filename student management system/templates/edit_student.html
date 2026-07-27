@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Student</h1>
+
+    <form method="POST" onsubmit="return validateForm()">
+
+        <label>Name</label>
+        <input
+        type="text"
+        id="name"
+        name="name"
+        value="{{ student.name }}"
+        required>
+
+        <label>Age</label>
+        <input
+        type="number"
+        id="age"
+        name="age"
+        value="{{ student.age }}"
+        required>
+
+        <label>Gender</label>
+
+        <select name="gender" required>
+            <option value="Male" {% if student.gender=="Male" %}selected{% endif %}>Male</option>
+            <option value="Female" {% if student.gender=="Female" %}selected{% endif %}>Female</option>
+        </select>
+
+        <label>Course</label>
+        <input
+        type="text"
+        name="course"
+        value="{{ student.course }}"
+        required>
+
+        <label>Email</label>
+        <input
+        type="email"
+        id="email"
+        name="email"
+        value="{{ student.email }}"
+        required>
+
+        <label>Phone</label>
+        <input
+        type="text"
+        id="phone"
+        name="phone"
+        value="{{ student.phone }}"
+        required>
+
+        <button type="submit">Update Student</button>
+
+    </form>
+
+    <br>
+
+    <a href="/" class="btn">Back</a>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
